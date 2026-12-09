@@ -1,3 +1,5 @@
+@use "sass:map";
+@use "sass:math";
 // Variables
 $bg-color: #f5fafc;
 $base: #ebf2fa;
@@ -438,13 +440,13 @@ $duration: 3s;
   }
 
   @each $label, $map in $plus {
-    $x: map-get($map, x);
-    $y: map-get($map, y);
-    $c: map-get($map, c);
+    $x: map.get($map, x);
+    $y: map.get($map, y);
+    $c: map.get($map, c);
 
     .#{$label} {
-      $scale: random(3);
-      $delay: random(2);
+      $scale: math.random(3);
+      $delay: math.random(2);
       animation: d23-plus 0.2s #{$delay}s linear infinite alternate;
       left: $x;
       top: $y;
@@ -481,11 +483,11 @@ $duration: 3s;
   }
 
   @each $label, $map in $line-position {
-    $w: map-get($map, w);
-    $x: map-get($map, x);
-    $y: map-get($map, y);
-    $c: map-get($map, c);
-    $xr: map-get($map, xr);
+    $w: map.get($map, w);
+    $x: map.get($map, x);
+    $y: map.get($map, y);
+    $c: map.get($map, c);
+    $xr: map.get($map, xr);
 
     .#{$label} {
       left: $x;

@@ -1,11 +1,22 @@
 {
-  "extends": ["stylelint-config-sass-guidelines", "stylelint-8-point-grid"],
+  "extends": [
+    "stylelint-config-sass-guidelines",
+    "stylelint-8-point-grid"
+  ],
   "rules": {
-    "indentation": 2,
-    "number-leading-zero": null,
+    "@stylistic/indentation": 2,
+    "@stylistic/number-leading-zero": null,
     "plugin/8-point-grid": {
       "base": 4,
-      "allowlist": ["1px", "2px", "3px", "5px", "6px", "-2px", "-6px"],
+      "allowlist": [
+        "1px",
+        "2px",
+        "3px",
+        "5px",
+        "6px",
+        "-2px",
+        "-6px"
+      ],
       "ignorelist": [
         "width",
         "height",
@@ -17,5 +28,13 @@
         "right"
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.tsx"
+      ],
+      "customSyntax": "postcss-styled-syntax"
+    }
+  ]
 }

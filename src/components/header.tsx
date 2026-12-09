@@ -1,8 +1,8 @@
-import { Link } from 'gatsby';
-import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import React from 'react';
 import styled from 'styled-components';
 import { theme } from '@style';
+import { siteTitle } from '@const';
 
 const HeaderWrapper = styled.header`
   align-items: center;
@@ -40,7 +40,7 @@ const Title = styled.h1`
   `}
 `;
 
-export const Header = ({ siteTitle }) => (
+export const Header = () => (
   <HeaderWrapper>
     <Title>
       <Link
@@ -54,11 +54,3 @@ export const Header = ({ siteTitle }) => (
     </Title>
   </HeaderWrapper>
 );
-
-Header.propTypes = {
-  siteTitle: PropTypes.string,
-};
-
-Header.defaultProps = {
-  siteTitle: ``,
-};

@@ -1,3 +1,4 @@
+@use "sass:map";
 $bg-color: #2c3e50;
 $p1: #3f91c7;
 $p2: #2b82bb;
@@ -261,9 +262,9 @@ $duration: 1.5s;
   }
 
   @each $label, $map in $square-coordinates-map {
-    $x: map-get($map, x);
-    $y: map-get($map, y);
-    $z: map-get($map, z);
+    $x: map.get($map, x);
+    $y: map.get($map, y);
+    $z: map.get($map, z);
 
     @keyframes d21-#{$label} {
       from,
@@ -278,8 +279,8 @@ $duration: 1.5s;
   }
 
   @each $label, $map in $circle-coordinates-map {
-    $x: map-get($map, x);
-    $y: map-get($map, y);
+    $x: map.get($map, x);
+    $y: map.get($map, y);
 
     @keyframes d21-#{$label} {
       from,

@@ -182,7 +182,7 @@ export const Day4 = () => {
   ];
 
   return (
-    <Box title="Day 4" link="day4" componentName="Day4">
+    <Box title="Day 4" link="day4">
       <Container>
         <Card>
           <Header>
@@ -206,11 +206,11 @@ export const Day4 = () => {
                 <Line x1="0" y1="50" x2="256" y2="50" />
                 <Line x1="0" y1="100" x2="256" y2="100" />
                 <Polyline
-                  points={polylinePointsRed}
+                  points={polylinePointsRed.join()}
                   color={theme.color.day4Red}
                 />
                 <Polyline
-                  points={polylinePointsBlue}
+                  points={polylinePointsBlue.join()}
                   color={theme.color.day4Blue}
                 />
               </Svg>

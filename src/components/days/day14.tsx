@@ -133,7 +133,7 @@ const Branch = styled.div<IBranch>`
 
 export const Day14 = () => {
   return (
-    <Box title="Day 14" link="day14" componentName="Day14">
+    <Box title="Day 14" link="day14">
       <Container>
         <Tree>
           <Leafs />

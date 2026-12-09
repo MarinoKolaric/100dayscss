@@ -105,7 +105,7 @@ const Ear = styled.div<{ side: 'l' | 'r' }>`
 
 export const Day15 = () => {
   return (
-    <Box title="Day 15" link="day15" componentName="Day15">
+    <Box title="Day 15" link="day15">
       <Container>
         <Face>
           <Ear side="l" />

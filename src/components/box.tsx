@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { keyframes, css } from 'styled-components';
 import { RiArrowRightSLine } from 'react-icons/ri';
-import { Link } from 'gatsby';
+import { Link } from 'react-router-dom';
 import { theme } from '@style';
 
 const Container = styled.div`
@@ -52,12 +52,10 @@ const DayLink = styled(Link)<{ $hasFocus: boolean }>`
 export const Box = ({
   title,
   link,
-  componentName,
   children,
 }: {
   title: string;
   link: string;
-  componentName: string;
   children: React.ReactNode;
 }) => {
   const [hasFocus, setHasFocus] = React.useState(false);
@@ -68,11 +66,7 @@ export const Box = ({
       onTouchStart={() => setHasFocus(true)}
       onTouchEnd={() => setHasFocus(true)}
     >
-      <DayLink
-        to={`/days/${link}`}
-        state={{ componentName }}
-        $hasFocus={hasFocus}
-      >
+      <DayLink to={`/days/${link}`} $hasFocus={hasFocus}>
         {title}
         <RiArrowRightSLine />
       </DayLink>

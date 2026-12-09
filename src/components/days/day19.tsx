@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { useStaticQuery, graphql } from 'gatsby';
-import Img from 'gatsby-image';
 import { theme } from '@style';
 import '../../style/days/day19.scss';
 import { Box } from '@components';
 import { BiHeart, BiComment, BiLike } from 'react-icons/bi';
+import headerImg from '@images/day19.jpg';
 import img1 from '@images/day19Img1.jpg';
 import img2 from '@images/day19Img2.jpg';
 import img3 from '@images/day19Img3.jpg';
@@ -50,24 +49,17 @@ const Container = styled.div`
   width: 100%;
 `;
 
+const HeaderImg = styled.img`
+  display: block;
+  width: 100%;
+`;
+
 export const Day19 = () => {
   const [selected, setSelected] = useState<person>();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const data = useStaticQuery(graphql`
-    query {
-      day19: file(relativePath: { eq: "day19.jpg" }) {
-        childImageSharp {
-          fluid(maxWidth: 400) {
-            ...GatsbyImageSharpFluid
-          }
-        }
-      }
-    }
-  `);
-
   return (
-    <Box title="Day 19" link="day19" componentName="Day19">
+    <Box title="Day 19" link="day19">
       <Container className="day19">
         <div className="grid">
           {persons.map((person, i) => (
@@ -88,10 +80,7 @@ export const Day19 = () => {
 
         <div className={`profile ${isOpen ? 'active' : ''}`} id="profile-1">
           <div className="header">
-            <Img
-              fluid={data.day19.childImageSharp.fluid}
-              alt="background image"
-            />
+            <HeaderImg src={headerImg} alt="background image" />
           </div>
           <div className="footer">
             <h1 className="name">{selected?.name}</h1>

@@ -1,3 +1,4 @@
+@use "sass:map";
 $p: #a02163;
 $o: #c74b56;
 $a: #bf4259;
@@ -298,8 +299,8 @@ $duration: 5s;
   }
 
   @each $label, $map in $map {
-    $x: map-get($map, x);
-    $y: map-get($map, y);
+    $x: map.get($map, x);
+    $y: map.get($map, y);
 
     @keyframes d22-#{$label} {
       0%,

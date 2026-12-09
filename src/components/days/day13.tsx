@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
-import Img, { GatsbyImageProps } from 'gatsby-image';
 import styled, { keyframes } from 'styled-components';
 import { theme } from '@style';
 import day13ItalySvg from '@images/day13Italy.svg';
+import day13Vespa from '@images/day13Vespa.jpg';
 import { Box } from '@components';
 // Date : 13.10.2020
 
@@ -118,8 +117,10 @@ const Card = styled.div`
   }
 `;
 
-const CardHeader = styled(Img)<GatsbyImageProps>`
+const CardHeader = styled.img`
+  display: block;
   height: 80px;
+  object-fit: cover;
   width: 100%;
 `;
 
@@ -185,20 +186,8 @@ const Stripe = styled.div<{ color: string }>`
 export const Day13 = () => {
   const [isActive, setIsActive] = useState<boolean>(false);
 
-  const data = useStaticQuery(graphql`
-    query {
-      day13Vespa: file(relativePath: { eq: "day13Vespa.jpg" }) {
-        childImageSharp {
-          fluid(maxWidth: 240) {
-            ...GatsbyImageSharpFluid
-          }
-        }
-      }
-    }
-  `);
-
   return (
-    <Box title="Day 13" link="day13" componentName="Day13">
+    <Box title="Day 13" link="day13">
       <Container>
         <BackgroundImg src={day13ItalySvg} alt="italy flag" />
         <MapPinWrapper className={isActive ? 'inactive' : ''}>
@@ -210,7 +199,7 @@ export const Day13 = () => {
           onClick={() => setIsActive(false)}
           className={isActive ? 'active' : ''}
         >
-          <CardHeader fluid={data.day13Vespa.childImageSharp.fluid} />
+          <CardHeader src={day13Vespa} alt="" />
           <CardBody>
             <span>Vespa Scootershop</span>
             <span>Via Sedile di Porto 70</span>

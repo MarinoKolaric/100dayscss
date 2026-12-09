@@ -345,7 +345,7 @@ export const Day16 = () => {
   const [isDay, setIsDay] = useState(false);
 
   return (
-    <Box title="Day 16" link="day16" componentName="Day16">
+    <Box title="Day 16" link="day16">
       <Container>
         <BadgeWrapper onClick={() => setIsDay(!isDay)} isDay={isDay}>
           <ThemeProvider theme={dayTheme}>

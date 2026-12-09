@@ -1,17 +1,15 @@
 import React from 'react';
-import days, { Layout, SEO } from '@components';
+import days, { Layout, PageTitle } from '@components';
 
-const IndexPage = () => {
+export const HomePage = () => {
   const dayElements = days.map((Day, i) => (
     <Day key={i} />
   ));
 
   return (
     <Layout>
-      <SEO title="Home" />
+      <PageTitle title="Home" />
       {dayElements}
     </Layout>
   );
 };
-
-export default IndexPage;
