@@ -168,7 +168,7 @@ export const Day8 = () => {
   const [planData, setPlanData] = useState<IPlan | null>(null);
 
   return (
-    <Box title="Day 8" link="day8" componentName="Day8">
+    <Box title="Day 8" link="day8">
       <Container>
         <PlanFlex>
           {plans.map((plan, i) => (

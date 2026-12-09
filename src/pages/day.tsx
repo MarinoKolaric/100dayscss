@@ -1,17 +1,10 @@
-import React, { useState } from 'react';
-import { graphql, Link } from 'gatsby';
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
 import styled, { css } from 'styled-components';
 import { theme } from '@style';
-import days, { LayoutDay, DayText } from '@components';
+import days, { LayoutDay, DayText, PageTitle } from '@components';
 import { getColorStrings } from '@utils';
-
-export const query = graphql`
-  query($dayId: String) {
-    file(id: { eq: $dayId }) {
-      name
-    }
-  }
-`;
+import { NotFoundPage } from './notFound';
 
 const NavigationWrapper = styled.div`
   align-items: center;
@@ -82,21 +75,21 @@ const NavDay = styled(Link)<NavDayType>`
     `}
 `;
 
-const Day = ({ data }) => {
-  const [dayColors] = useState<[string, string]>(
-    getColorStrings(data.file.name)
-  );
+export const DayPage = () => {
+  const { day } = useParams<{ day: string }>();
+  const Day = days[Number(day) - 1];
+
+  if (!Day) return <NotFoundPage />;
+
+  const name = `day${day}`;
+  const dayColors = getColorStrings(name);
 
   return (
     <>
-      <DayText text={data.file.name} />
+      <PageTitle title={`Day ${day}`} />
+      <DayText text={name} />
       <LayoutDay>
-        {days.map((Day, i) => {
-          if (Day().props.link === data.file.name) {
-            return <Day key={i} />;
-          }
-          return null;
-        })}
+        <Day key={name} />
         <NavigationWrapper>
           <NavDay
             to={`/days/${dayColors[0]}`}
@@ -117,5 +110,3 @@ const Day = ({ data }) => {
     </>
   );
 };
-
-export default Day;

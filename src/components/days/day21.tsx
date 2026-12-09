@@ -16,7 +16,7 @@ const Container = styled.div`
 
 export const Day21 = () => {
   return (
-    <Box title="Day 21" link="day21" componentName="Day21">
+    <Box title="Day 21" link="day21">
       <Container className="day21">
         <div className="package">
           <div className="sides">

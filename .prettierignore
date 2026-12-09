@@ -1,6 +1,4 @@
-.cache
 package.json
 package-lock.json
-public
-.tsconfig.json
+dist
 node_modules

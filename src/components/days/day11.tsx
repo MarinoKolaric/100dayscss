@@ -426,7 +426,7 @@ export const Day11 = () => {
   };
 
   return (
-    <Box title="Day 11" link="day11" componentName="Day11">
+    <Box title="Day 11" link="day11">
       <Container key={crewmate.name}>
         <Crewmate crewmate={crewmate} />
         <Blob>{blob.getMessage(crewmate.name)}</Blob>

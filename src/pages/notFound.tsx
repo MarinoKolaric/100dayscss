@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { LayoutDay, SEO, GoBack } from '@components';
+import { LayoutDay, PageTitle, GoBack } from '@components';
 import { theme } from '@style';
 
 const Container = styled.div`
@@ -22,19 +22,19 @@ const SvgText = styled.text`
   text-transform: uppercase;
 `;
 
-const NotFoundPage = () => (
+export const NotFoundPage = () => (
   <LayoutDay>
-    <SEO title="404: Not found" />
+    <PageTitle title="404: Not found" />
     <Container>
       <Svg width="100%" height="100%">
         <defs>
           <linearGradient id="rainbow" x1="0" x2="0" y1="0" y2="100%">
-            <stop stop-color="#FF5B99" offset="0%" />
-            <stop stop-color="#FF5447" offset="20%" />
-            <stop stop-color="#FF7B21" offset="40%" />
-            <stop stop-color="#EAFC37" offset="60%" />
-            <stop stop-color="#4FCB6B" offset="80%" />
-            <stop stop-color="#51F7FE" offset="100%" />
+            <stop stopColor="#FF5B99" offset="0%" />
+            <stop stopColor="#FF5447" offset="20%" />
+            <stop stopColor="#FF7B21" offset="40%" />
+            <stop stopColor="#EAFC37" offset="60%" />
+            <stop stopColor="#4FCB6B" offset="80%" />
+            <stop stopColor="#51F7FE" offset="100%" />
           </linearGradient>
         </defs>
         <SvgText
@@ -53,5 +53,3 @@ const NotFoundPage = () => (
     <GoBack />
   </LayoutDay>
 );
-
-export default NotFoundPage;

@@ -143,7 +143,7 @@ export const Day10 = () => {
   });
 
   return (
-    <Box title="Day 10" link="day10" componentName="Day10">
+    <Box title="Day 10" link="day10">
       <Container>
         <Headline>
           your daily <span>progress</span>

@@ -84,7 +84,7 @@ export const Day24 = () => {
   }, [slide]);
 
   return (
-    <Box title="Day 24" link="day24" componentName="Day24">
+    <Box title="Day 24" link="day24">
       <Container className="day24" id="day24">
         <div className="wrapper">
           <div className="car car-first">

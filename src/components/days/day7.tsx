@@ -336,7 +336,12 @@ const DayTemp = styled.div`
   text-align: right;
 `;
 
-const Hill = styled.div<IHill>`
+type HillProps = Omit<IHill, 'l' | 'r'> & {
+  l?: number | string;
+  r?: number | string;
+};
+
+const Hill = styled.div<HillProps>`
   background-color: ${props =>
     props.type === 'fg' ? theme.color.day7HillFg : theme.color.day7HillBg};
   border-radius: 50%;
@@ -441,7 +446,7 @@ const Drop = styled.div.attrs<IDropExtended>(props => ({
 
 export const Day7 = () => {
   return (
-    <Box title="Day 7" link="day7" componentName="Day7">
+    <Box title="Day 7" link="day7">
       <Container>
         <Frame>
           <Hero>

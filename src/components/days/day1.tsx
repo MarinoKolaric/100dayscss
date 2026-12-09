@@ -141,7 +141,7 @@ export const Day1 = () => {
   const [noAnimation, setNoAnimation] = useState(true);
 
   return (
-    <Box title="Day 1" link="day1" componentName="Day1">
+    <Box title="Day 1" link="day1">
       <Container>
         <HamburgerMenu
           onClick={() => {

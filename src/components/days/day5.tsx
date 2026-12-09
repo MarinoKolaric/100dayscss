@@ -1,9 +1,8 @@
 import React from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
-import Img, { GatsbyImageProps } from 'gatsby-image';
 import styled from 'styled-components';
 import { Box } from '@components';
 import { theme } from '@style';
+import day5Img from '@images/day5.png';
 //Date: 9.9.2020
 
 const Container = styled.div`
@@ -71,10 +70,11 @@ const ProfileBorderOuter = styled.div`
   width: calc(100% + 12px);
 `;
 
-const ProfileImg = styled(Img)<GatsbyImageProps>`
+const ProfileImg = styled.img`
   border-radius: 50%;
+  display: block;
   height: 84px;
-  overflow: hidden;
+  object-fit: cover;
   width: 84px;
 `;
 
@@ -136,27 +136,15 @@ const StatsFieldLabel = styled.span`
 `;
 
 export const Day5 = () => {
-  const data = useStaticQuery(graphql`
-    query {
-      day5: file(relativePath: { eq: "day5.png" }) {
-        childImageSharp {
-          fluid(maxWidth: 85) {
-            ...GatsbyImageSharpFluid
-          }
-        }
-      }
-    }
-  `);
-
   return (
-    <Box title="Day 5" link="day5" componentName="Day5">
+    <Box title="Day 5" link="day5">
       <Container>
         <Frame>
           <Profile>
             <ProfileImgWrapper>
               <ProfileBorderOuter />
               <ProfileBorderInner />
-              <ProfileImg fluid={data.day5.childImageSharp.fluid} />
+              <ProfileImg src={day5Img} alt="" />
             </ProfileImgWrapper>
             <ProfileName>Marino Kolarić</ProfileName>
             <ProfileJobTitle>Web developer</ProfileJobTitle>

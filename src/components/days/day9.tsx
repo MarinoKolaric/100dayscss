@@ -60,7 +60,7 @@ const Text = styled.p`
 
 export const Day9 = () => {
   return (
-    <Box title="Day 9" link="day9" componentName="Day9">
+    <Box title="Day 9" link="day9">
       <Container>
         {/* <Label>
           <Checkbox type="checkbox" name="toggle" />

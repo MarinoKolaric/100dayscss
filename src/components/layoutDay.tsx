@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
 import styled from 'styled-components';
 import '../style/resets.scss';
 import { Header } from '@components';
@@ -27,20 +26,10 @@ const Main = styled.main`
 `;
 
 export const LayoutDay = ({ children }: { children: React.ReactNode }) => {
-  const data = useStaticQuery(graphql`
-    query DayTitleQuery {
-      site {
-        siteMetadata {
-          title
-        }
-      }
-    }
-  `);
-
   return (
     <>
       <Container>
-        <Header siteTitle={data.site.siteMetadata.title} />
+        <Header />
         <Main>{children}</Main>
       </Container>
     </>

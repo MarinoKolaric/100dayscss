@@ -256,7 +256,7 @@ export const Day6 = () => {
   const [toggleMenu, setToggleMenu] = React.useState(false);
 
   return (
-    <Box title="Day 6" link="day6" componentName="Day6">
+    <Box title="Day 6" link="day6">
       <Container>
         <Frame>
           <Menu openMenu={toggleMenu}>

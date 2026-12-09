@@ -130,7 +130,7 @@ export const Day12 = () => {
   const [noAnimation, setNoAnimation] = useState(true);
 
   return (
-    <Box title="Day 12" link="day12" componentName="Day12">
+    <Box title="Day 12" link="day12">
       <Container>
         <Wrapper
           onClick={() => {

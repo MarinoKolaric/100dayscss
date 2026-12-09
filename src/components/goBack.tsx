@@ -2,7 +2,7 @@ import React from 'react';
 import { MdArrowBack } from 'react-icons/md';
 import styled from 'styled-components';
 import { theme } from '@style';
-import { Link } from 'gatsby';
+import { Link } from 'react-router-dom';
 
 const LinkWrapper = styled(Link)`
   align-items: center;
